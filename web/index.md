@@ -19,7 +19,7 @@ permalink: /
 
 <h2>What is Fun?</h2>
 
-<p>This is volunteer-maintained open-source software. Help is welcome. Personal attacks, memes and broad outrage in issue threads will not be. Please remain respectful.</p>
+<p>This is open-source software maintained by volunteers. Contributions are welcome. However, personal attacks, memes, and expressions of blanket outrage in issue threads are unwelcome. Please be respectful.</p>
 
 <p>Fun is a small, strict, and simple programming language that runs on a compact stack-based virtual machine. The C core is intentionally minimal; most functionality and standard libraries are implemented in Fun itself.</p>
 

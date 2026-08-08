@@ -20,7 +20,7 @@ tags:
 ---
 
 
-This document summarizes the Fun bytecode format. For deep VM details, see [internals](./internals/).
+This document summarizes the Fun bytecode format. For deep VM details, see [internals](/documentation/internals/).
 
 ## Goals
 - Compact representation for fast loading and dispatch
