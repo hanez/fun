@@ -3,7 +3,7 @@ layout: post
 published: true
 author: hanez
 author_email: you@hanez.org
-author_url: https://hanez.org
+author_url: https://xw3.org/hanez
 noToc: false
 title: Announcing Fun 0.37.62
 description: Homepage and Blog
@@ -20,7 +20,7 @@ tags:
 - language
 ---
 
-### First at all! Special thanks go to my wonderful girlfriend Sabine, my friends [Armin](https://m2m.pm/){:class="ext"} and [Ole](https://schizzoteam.org/){:class="ext"}, who motivated me over the past month to implement this. Cheers! Markus, I miss YOU, R.I.P!
+### First at all! Special thanks go to my wonderful friends Sabine,  [Armin](https://m2m.pm/){:class="ext"} and Ole, who motivated me over the past month to implement this. Cheers! Markus, I miss YOU, R.I.P!
 
 We're excited to announce the release of Fun version 0.37.62, the latest iteration of our experimental programming language that prioritizes simplicity, consistency, and most importantly — joy in coding.
 
@@ -142,12 +142,12 @@ Important: Fun is not developed on third-party Git servers like GitHub or GitLab
 
 If you're curious about Fun, check out:
 
-- [Git Repository](https://git.xw3.org/fun/fun){:class="git"}
+- [Git Repository](https://xw3.org/fun/fun){:class="git"}
 - [Fun Handbook](https://fun-lang.xyz/documentation/handbook/)
 - [Fun REPL Guide](https://fun-lang.xyz/documentation/repl/)
-- [Specification v0.4](https://git.xw3.org/fun/fun/src/branch/main/spec/v0.4.md){:class="git"}
-- [Examples](https://git.xw3.org/fun/fun/src/branch/main/examples){:class="git"}
-- [Standard Library](https://git.xw3.org/fun/fun/src/branch/main/lib){:class="git"}
+- [Specification v0.4](https://xw3.org/fun/fun/src/branch/main/spec/v0.4.md){:class="git"}
+- [Examples](https://xw3.org/fun/fun/src/branch/main/examples){:class="git"}
+- [Standard Library](https://xw3.org/fun/fun/src/branch/main/lib){:class="git"}
 - [Community](https://fun-lang.xyz/community/)
 
 The examples directory contains demonstrations of most Fun features, from basic "Hello, World!" to threading, networking, classes, and more. The lib directory includes modules written in Fun itself - and in the future, most enhancements will be written in Fun rather than C.
@@ -169,3 +169,4 @@ Fun is and will always be 100% free under the terms of the [Apache-2.0 License](
 Happy hacking, and remember: Fun is Fun!
 
 Johannes Findeisen (hanez) - [hanez@fun-lang.xyz](mailto:hanez@fun-lang.xyz){:class="mail"}
+

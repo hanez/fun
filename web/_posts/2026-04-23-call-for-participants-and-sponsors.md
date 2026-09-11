@@ -3,7 +3,7 @@ layout: post
 published: true
 author: hanez
 author_email: you@hanez.org
-author_url: https://hanez.org
+author_url: https://xw3.org/hanez
 noToc: false
 title: Call for Participants and Sponsors
 description: Join us in shaping the future of the Fun programming language
@@ -46,7 +46,7 @@ If you or your organization are interested in supporting Fun, please reach out t
 
 If you're interested in participating or sponsoring, please:
 
-- Visit our [Git Repository](https://git.xw3.org/fun/fun){:class="git"} and check out the open issues.
+- Visit our [Git Repository](https://xw3.org/fun/fun){:class="git"} and check out the open issues.
 - Join our [community discussions](https://fun-lang.xyz/community/).
 - Contact Johannes Findeisen (hanez) directly via [email](mailto:hanez@fun-lang.xyz){:class="mail"}.
 
@@ -55,3 +55,4 @@ Every contribution, no matter how small, helps us move closer to our goal of mak
 Happy hacking!
 
 Johannes Findeisen (hanez) - [hanez@fun-lang.xyz](mailto:hanez@fun-lang.xyz){:class="mail"}
+

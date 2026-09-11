@@ -24,12 +24,12 @@ This file serves as an index of the documents in this directory. Links are relat
 - [REPL](./repl/) - REPL user guide: how to build/launch, editing and history, completions, REPL-on-error, and tips.
 - [API](https://api.fun-lang.xyz/){:class="ext"} - API documentation for the Fun language and VM.
 - Specification
-  - [v0.4](https://git.xw3.org/fun/fun/src/branch/main/spec/v0.4/){:class="git"}
-  - [v0.3](https://git.xw3.org/fun/fun/src/branch/main/spec/v0.3/){:class="git"}
-  - [v0.2](https://git.xw3.org/fun/fun/src/branch/main/spec/v0.2/){:class="git"}
-  - [v0.1](https://git.xw3.org/fun/fun/src/branch/main/spec/v0.1/){:class="git"}
-- [Examples](https://git.xw3.org/fun/fun/src/branch/main/examples){:class="git"}
-- [Standard Library](https://git.xw3.org/fun/fun/src/branch/main/lib){:class="git"}
+  - [v0.4](https://xw3.org/fun/fun/src/branch/main/spec/v0.4.md){:class="git"}
+  - [v0.3](https://xw3.org/fun/fun/src/branch/main/spec/v0.3.md){:class="git"}
+  - [v0.2](https://xw3.org/fun/fun/src/branch/main/spec/v0.2.md){:class="git"}
+  - [v0.1](https://xw3.org/fun/fun/src/branch/main/spec/v0.1.md){:class="git"}
+- [Examples](https://xw3.org/fun/fun/src/branch/main/examples){:class="git"}
+- [Standard Library](https://xw3.org/fun/fun/src/branch/main/lib){:class="git"}
 
 The examples directory contains demonstrations of most Fun features, from basic "Hello, World!" to threading, networking, classes, and more. The lib directory includes modules written in Fun itself.
 
@@ -86,3 +86,4 @@ Documentation for optional, build-time selectable integrations lives in [./exten
 - For a broader project overview and quickstart, see the repository root [README](./../README/).
 - Crypto examples:
   - If built with `-DFUN_WITH_OPENSSL=ON`, try `examples/crypto/openssl_md5.fun`.
+

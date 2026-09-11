@@ -96,3 +96,4 @@ The website can be deployed using the Makefile:
 make release</pre>
 
 The `release` target builds the site, minifies the assets, and syncs the files to [fun-lang.xyz](https://fun-lang.xyz) via `rsync`. Ensure you have the necessary SSH permissions for the sync to succeed.
+

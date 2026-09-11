@@ -3,7 +3,7 @@ layout: post
 published: true
 author: hanez
 author_email: you@hanez.org
-author_url: https://hanez.org
+author_url: https://xw3.org/hanez
 noToc: false
 title: Moving the Website to the Project Root
 description: Relocating the fun-lang.xyz source code for easier maintenance.
@@ -22,7 +22,7 @@ We've recently completed a significant change to our project structure: the sour
 
 ### Why the Move?
 
-The main reason for merging this code into the root of the Fun project is that it is much easier for me to maintain the whole project this way. 
+The main reason for merging this code into the root of the Fun project is that it is much easier for me to maintain the whole project this way.
 
 Having everything in one place simplifies our development workflow:
 
@@ -43,3 +43,4 @@ For most users, nothing changes! The website remains available at [https://fun-l
 Happy hacking!
 
 Johannes Findeisen (hanez) - [hanez@fun-lang.xyz](mailto:hanez@fun-lang.xyz){:class="mail"}
+

@@ -3,7 +3,7 @@ layout: post
 published: true
 author: hanez
 author_email: you@hanez.org
-author_url: https://hanez.org
+author_url: https://xw3.org/hanez
 noToc: false
 title: Announcing Fun 0.42.1
 description: Maintenance release with documentation updates and a small test script fix
@@ -55,4 +55,5 @@ Thanks to everyone testing, filing issues, and contributing examples and docs. I
 
 Happy hacking!
 
-Johannes Findeisen (hanez) — hanez@fun-lang.xyz
+Johannes Findeisen (hanez) - [hanez@fun-lang.xyz](mailto:hanez@fun-lang.xyz){:class="mail"}
+

@@ -3,7 +3,7 @@ layout: post
 published: true
 author: hanez
 author_email: hanez@fun-lang.xyz
-author_url: https://hanez.org
+author_url: https://xw3.org/hanez
 noToc: false
 title: What is Fun?
 description: Fun is a serious, focused programming language and VM aimed at professional environments — used for serial and smartcard communication and, potentially, TCP/Unix sockets.
@@ -72,4 +72,5 @@ If you work with serial devices, smartcards, or lightweight networked tools and 
 
 Happy hacking!
 
-Johannes Findeisen (hanez) - hanez@fun-lang.xyz
+Johannes Findeisen (hanez) - [hanez@fun-lang.xyz](mailto:hanez@fun-lang.xyz){:class="mail"}
+
