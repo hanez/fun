@@ -4,6 +4,10 @@ project(fun VERSION 0.42.2 LANGUAGES C)
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
+  set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install path prefix" FORCE)
+endif()
+
 include(GNUInstallDirs)
 
 include(${CMAKE_SOURCE_DIR}/cmake/Options.cmake)
@@ -112,7 +116,10 @@ if(FUN_WITH_RUST)
   # Link Rust ops into the core so executables can call them
   if(TARGET fun_core)
     add_dependencies(fun_core rust_ops_build)
-    target_link_libraries(fun_core PRIVATE fun_ops)
+    target_link_libraries(fun_core PRIVATE
+      $<BUILD_INTERFACE:fun_ops>
+      $<INSTALL_INTERFACE:Fun::rust_ops>
+    )
     target_compile_definitions(fun_core PRIVATE FUN_WITH_RUST)
   endif()
 
@@ -139,7 +146,7 @@ if(FUN_WITH_CPP)
 
   # Compile definitions propagate to C targets that dispatch the opcode
   target_compile_definitions(fun_cpp_ops PUBLIC FUN_WITH_CPP)
-  target_include_directories(fun_cpp_ops PUBLIC ${CMAKE_SOURCE_DIR}/src)
+  target_include_directories(fun_cpp_ops PRIVATE ${CMAKE_SOURCE_DIR}/src)
 
   # Link the C++ ops into the core so executables can call them
   if(TARGET fun_core)
@@ -500,6 +507,42 @@ if(FUN_BUILD_DOCS)
     COMMENT "Generating API documentation with Doxygen"
     VERBATIM)
 endif()
+
+# Install the embedding library and its public headers.
+include(CMakePackageConfigHelpers)
+set(FUN_CMAKE_INSTALL_DIR "${CMAKE_INSTALL_LIBDIR}/cmake/Fun")
+set(FUN_INSTALL_NEEDS_THREADS ${Threads_FOUND})
+set(FUN_INSTALL_NEEDS_OPENSSL OFF)
+if(TARGET OpenSSL::Crypto AND FUN_WITH_OPENSSL)
+  set(FUN_INSTALL_NEEDS_OPENSSL ON)
+endif()
+
+install(TARGETS fun_core EXPORT FunTargets
+  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
+)
+if(FUN_WITH_CPP)
+  install(TARGETS fun_cpp_ops EXPORT FunTargets
+    ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+  )
+endif()
+if(FUN_WITH_RUST)
+  install(FILES "${RUST_LIB_PATH}" DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+endif()
+
+install(FILES src/bytecode.h src/parser.h src/value.h src/vm.h
+  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/fun"
+)
+configure_package_config_file(cmake/FunConfig.cmake.in
+  "${CMAKE_CURRENT_BINARY_DIR}/FunConfig.cmake"
+  INSTALL_DESTINATION "${FUN_CMAKE_INSTALL_DIR}"
+  PATH_VARS CMAKE_INSTALL_LIBDIR
+)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/FunConfig.cmake"
+  DESTINATION "${FUN_CMAKE_INSTALL_DIR}"
+)
+install(EXPORT FunTargets NAMESPACE Fun:: DESTINATION "${FUN_CMAKE_INSTALL_DIR}")
 
 # Install rules
 # Binary

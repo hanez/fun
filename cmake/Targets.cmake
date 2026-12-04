@@ -12,7 +12,8 @@ add_library(fun_core
 # Those files are meant to be included by src/vm.c inside a big switch.
 
 target_include_directories(fun_core PUBLIC
-  ${CMAKE_SOURCE_DIR}/src
+  "$<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/src>"
+  "$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>"
 )
 
 # Apply options to core
@@ -164,8 +165,3 @@ add_executable(test_opcodes
 target_link_libraries(test_opcodes PRIVATE fun_core)
 
 # Static linking flags are intentionally not applied (deprecated behavior)
-
-option(FUN_BUILD_EMBEDDING_EXAMPLE "Build the Fun embedding example" OFF)
-if(FUN_BUILD_EMBEDDING_EXAMPLE)
-  add_subdirectory(embedded)
-endif()

@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "parser.h"
-#include "vm.h"
+#include <fun/parser.h>
+#include <fun/vm.h>
 
 static int publish_cents(const char *name, int cents) {
   char value[32];
