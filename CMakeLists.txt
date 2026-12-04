@@ -4,8 +4,13 @@ project(fun VERSION 0.42.2 LANGUAGES C)
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 
-if(CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT)
-  set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install path prefix" FORCE)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  # Alpine builds configured before the Linux default changed can retain /usr/local.
+  if(CMAKE_INSTALL_PREFIX_INITIALIZED_TO_DEFAULT OR
+     (NOT CMAKE_CROSSCOMPILING AND EXISTS "/etc/alpine-release" AND
+      CMAKE_INSTALL_PREFIX STREQUAL "/usr/local"))
+    set(CMAKE_INSTALL_PREFIX "/usr" CACHE PATH "Install path prefix" FORCE)
+  endif()
 endif()
 
 include(GNUInstallDirs)
