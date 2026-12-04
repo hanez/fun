@@ -98,6 +98,15 @@ elif [ "$target" = "freebsd" ]; then
     && cmake -S . -B build \
       -DFUN_WITH_REPL=ON \
     && cmake --build build --target fun
+elif [ "$target" = "fun" ]; then
+  rm -rf build \
+    && cmake -S . -B build \
+      -DFUN_WITH_REPL=ON \
+      -DFUN_WITH_OPENSSL=ON \
+      -DFUN_WITH_JSON=ON \
+      -DFUN_WITH_INI=ON \
+      -DFUN_WITH_CURL=ON \
+    && cmake --build build --target fun
 elif [ "$target" = "install" ]; then
   cmake --build build --target install
 elif [ "$target" = "minimal" ]; then
@@ -146,6 +155,7 @@ else
   echo " - cpp_minimal";
   echo " - debug";
   echo " - freebsd";
+  echo " - fun";
   echo " - install";
   echo " - minimal";
   echo " - musl";
