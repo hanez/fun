@@ -149,6 +149,8 @@ struct VM {
     int active; // 1 if active
   } breakpoints[64];
   int break_count; // number of active breakpoints
+
+  int capture_output; // retain print/echo values until cleared instead of streaming
 };
 
 /** @brief Opaque VM alias for external users. */

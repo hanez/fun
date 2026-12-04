@@ -743,6 +743,7 @@ static void frame_init(Frame *f) {
  * @param vm VM instance to initialize.
  */
 void vm_init(VM *vm) {
+  vm->capture_output = 0;
   vm->sp = -1;
   vm->fp = -1;
   vm->output_count = 0;
@@ -1299,7 +1300,7 @@ void vm_run(VM *vm, Bytecode *entry) {
      * This keeps REPL compatibility (REPL still prints after each submit),
      * while regular script execution shows progress bars live.
      */
-    if (inst.op == OP_PRINT || inst.op == OP_ECHO) {
+    if (!vm->capture_output && (inst.op == OP_PRINT || inst.op == OP_ECHO)) {
       vm_print_output(vm);
       vm_clear_output(vm);
       fflush(stdout);

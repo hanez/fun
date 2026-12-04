@@ -164,3 +164,8 @@ add_executable(test_opcodes
 target_link_libraries(test_opcodes PRIVATE fun_core)
 
 # Static linking flags are intentionally not applied (deprecated behavior)
+
+option(FUN_BUILD_EMBEDDING_EXAMPLE "Build the Fun embedding example" OFF)
+if(FUN_BUILD_EMBEDDING_EXAMPLE)
+  add_subdirectory(embedded)
+endif()
